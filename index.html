@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEDEKMIE.com</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #f0f0f0;
+    }
+    header {
+      background: #1a1a1a;
+      padding: 1em;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 1em;
+      color: #00acee;
+      text-decoration: none;
+    }
+    main {
+      padding: 1em;
+    }
+    .post-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5em;
+    }
+    textarea {
+      width: 100%;
+      height: 80px;
+      padding: 0.5em;
+      font-size: 1em;
+      border-radius: 8px;
+      border: none;
+      resize: none;
+    }
+    button {
+      background: #00acee;
+      color: white;
+      border: none;
+      padding: 0.5em;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .feed {
+      margin-top: 1em;
+    }
+    .feed .post {
+      background: #1f1f1f;
+      padding: 1em;
+      margin-bottom: 0.5em;
+      border-radius: 8px;
+    }
+    footer {
+      text-align: center;
+      padding: 1em;
+      background: #1a1a1a;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌀 NEDEKMIE.com</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="trending page.html">Trending</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="post-form">
+      <textarea id="postInput" placeholder="What's happening?"></textarea>
+      <button onclick="addPost()">Post</button>
+    </section>
+
+    <section id="feed" class="feed"></section>
+  </main>
+
+  <footer>
+    <p>⚡️ Real-time thoughts. Raw and unfiltered.</p>
+  </footer>
+
+  <script>
+    function addPost() {
+      const input = document.getElementById('postInput');
+      const feed = document.getElementById('feed');
+
+      if (input.value.trim() === '') return;
+
+      const post = document.createElement('div');
+      post.className = 'post';
+      post.textContent = input.value;
+      feed.prepend(post);
+
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
